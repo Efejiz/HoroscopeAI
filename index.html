@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HoroscopeAI - AI Destekli Burç Yorumlayıcısı</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="shooting-star"></div>
+    
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-star"></i>
+                <h1>HoroscopeAI</h1>
+                <span class="tagline">AI Destekli Burç Yorumlayıcısı</span>
+            </div>
+            <button id="themeToggleBtn" class="theme-toggle-btn" title="Tema Değiştir">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Burç Seçimi Bölümü -->
+            <section class="zodiac-selection-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-star-of-life"></i> Burcunuzu Seçin</h2>
+                    <p>Burcunuzu seçin ve AI destekli detaylı analiz alın.</p>
+                </div>
+                
+                <div class="zodiac-grid">
+                    <div class="zodiac-card" data-sign="koc">
+                        <div class="zodiac-icon">♈</div>
+                        <h3>Koç</h3>
+                        <span class="date-range">21 Mart - 19 Nisan</span>
+                    </div>
+                    <div class="zodiac-card" data-sign="boga">
+                        <div class="zodiac-icon">♉</div>
+                        <h3>Boğa</h3>
+                        <span class="date-range">20 Nisan - 20 Mayıs</span>
+                    </div>
+                    <div class="zodiac-card" data-sign="ikizler">
+                        <div class="zodiac-icon">♊</div>
+                        <h3>İkizler</h3>
+                        <span class="date-range">21 Mayıs - 20 Haziran</span>
+                    </div>
+                    <div class="zodiac-card" data-sign="yengec">
+                        <div class="zodiac-icon">♋</div>
+                        <h3>Yengeç</h3>
+                        <span class="date-range">21 Haziran - 22 Temmuz</span>
+                    </div>
+                    <div class="zodiac-card" data-sign="aslan">
+                        <div class="zodiac-icon">♌</div>
+                        <h3>Aslan</h3>
+                        <span class="date-range">23 Temmuz - 22 Ağustos</span>
+                    </div>
+                    <div class="zodiac-card" data-sign="basak">
+                        <div class="zodiac-icon">♍</div>
+                        <h3>Başak</h3>
+                        <span class="date-range">23 Ağustos - 22 Eylül</span>
+                    </div>
+                    <div class="zodiac-card" data-sign="terazi">
+                        <div class="zodiac-icon">♎</div>
+                        <h3>Terazi</h3>
+                        <span class="date-range">23 Eylül - 22 Ekim</span>
+                    </div>
+                    <div class="zodiac-card" data-sign="akrep">
+                        <div class="zodiac-icon">♏</div>
+                        <h3>Akrep</h3>
+                        <span class="date-range">23 Ekim - 21 Kasım</span>
+                    </div>
+                    <div class="zodiac-card" data-sign="yay">
+                        <div class="zodiac-icon">♐</div>
+                        <h3>Yay</h3>
+                        <span class="date-range">22 Kasım - 21 Aralık</span>
+                    </div>
+                    <div class="zodiac-card" data-sign="oglak">
+                        <div class="zodiac-icon">♑</div>
+                        <h3>Oğlak</h3>
+                        <span class="date-range">22 Aralık - 19 Ocak</span>
+                    </div>
+                    <div class="zodiac-card" data-sign="kova">
+                        <div class="zodiac-icon">♒</div>
+                        <h3>Kova</h3>
+                        <span class="date-range">20 Ocak - 18 Şubat</span>
+                    </div>
+                    <div class="zodiac-card" data-sign="balik">
+                        <div class="zodiac-icon">♓</div>
+                        <h3>Balık</h3>
+                        <span class="date-range">19 Şubat - 20 Mart</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analiz Türü Seçimi -->
+            <section class="analysis-type-section" id="analysisTypeSection" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-magic"></i> Analiz Türünü Seçin</h2>
+                    <p>Hangi tür analiz almak istediğinizi seçin.</p>
+                </div>
+                
+                <div class="analysis-grid">
+                    <div class="analysis-card" data-type="daily">
+                        <div class="analysis-icon"><i class="fas fa-calendar-day"></i></div>
+                        <h3>Günlük Burç Yorumu</h3>
+                        <p>Bugün için özel burç yorumunuz</p>
+                    </div>
+                    <div class="analysis-card" data-type="weekly">
+                        <div class="analysis-icon"><i class="fas fa-calendar-week"></i></div>
+                        <h3>Haftalık Analiz</h3>
+                        <p>Bu hafta için detaylı analiz</p>
+                    </div>
+                    <div class="analysis-card" data-type="compatibility">
+                        <div class="analysis-icon"><i class="fas fa-heart"></i></div>
+                        <h3>Uyumluluk Analizi</h3>
+                        <p>Diğer burçlarla uyumunuz</p>
+                    </div>
+                    <div class="analysis-card" data-type="personality">
+                        <div class="analysis-icon"><i class="fas fa-user-circle"></i></div>
+                        <h3>Kişilik Analizi</h3>
+                        <p>Detaylı kişilik özellikleri</p>
+                    </div>
+                    <div class="analysis-card" data-type="rising">
+                        <div class="analysis-icon"><i class="fas fa-arrow-up"></i></div>
+                        <h3>Yükselen Hesaplama</h3>
+                        <p>Doğum saatinizle yükselen burcunuz</p>
+                    </div>
+                    <div class="analysis-card" data-type="career">
+                        <div class="analysis-icon"><i class="fas fa-briefcase"></i></div>
+                        <h3>Kariyer Rehberi</h3>
+                        <p>İş hayatı ve kariyer önerileri</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Yükselen Hesaplama Formu -->
+            <section class="rising-form-section" id="risingFormSection" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-calculator"></i> Yükselen Burç Hesaplama</h2>
+                    <p>Doğum bilgilerinizi girerek yükselen burcunuzu öğrenin.</p>
+                </div>
+                
+                <div class="rising-form">
+                    <div class="form-group">
+                        <label for="birthDate">Doğum Tarihi:</label>
+                        <input type="date" id="birthDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="birthTime">Doğum Saati:</label>
+                        <input type="time" id="birthTime" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="birthPlace">Doğum Yeri:</label>
+                        <input type="text" id="birthPlace" placeholder="Şehir, Ülke" required>
+                    </div>
+                    
+                    <button id="calculateRisingBtn" class="calculate-btn">
+                        <i class="fas fa-calculator"></i>
+                        <span>Yükselen Hesapla</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Uyumluluk Formu -->
+            <section class="compatibility-form-section" id="compatibilityFormSection" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-heart"></i> Burç Uyumluluk Analizi</h2>
+                    <p>İki burç arasındaki uyumluluğu analiz edin.</p>
+                </div>
+                
+                <div class="compatibility-form">
+                    <div class="form-group">
+                        <label for="partnerSign">Partner Burcu:</label>
+                        <select id="partnerSign" required>
+                            <option value="">Seçiniz...</option>
+                            <option value="koc">Koç</option>
+                            <option value="boga">Boğa</option>
+                            <option value="ikizler">İkizler</option>
+                            <option value="yengec">Yengeç</option>
+                            <option value="aslan">Aslan</option>
+                            <option value="basak">Başak</option>
+                            <option value="terazi">Terazi</option>
+                            <option value="akrep">Akrep</option>
+                            <option value="yay">Yay</option>
+                            <option value="oglak">Oğlak</option>
+                            <option value="kova">Kova</option>
+                            <option value="balik">Balık</option>
+                        </select>
+                    </div>
+                    
+                    <button id="analyzeCompatibilityBtn" class="analyze-btn">
+                        <i class="fas fa-heart"></i>
+                        <span>Uyumluluğu Analiz Et</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Yükleme Animasyonu -->
+            <section class="loading-section" id="loadingSection" style="display: none;">
+                <div class="loading-container">
+                    <div class="crystal-ball">
+                        <div class="ball"></div>
+                        <div class="glow"></div>
+                    </div>
+                    <div id="loadingText" class="loading-text">AI burcunuzu analiz ediyor...</div>
+                    <div class="progress-bar">
+                        <div id="progressBar" class="progress"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sonuçlar Bölümü -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h2><i class="fas fa-star"></i> <span id="resultsTitle">Burç Analizi Tamamlandı</span></h2>
+                </div>
+                
+                <div class="results-grid">
+                    <!-- Genel Yorum -->
+                    <div class="result-card interpretation-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-scroll"></i> <span id="interpretationTitle">Genel Yorum</span></h3>
+                        </div>
+                        <div class="card-content">
+                            <p id="generalInterpretation"></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Özellikler -->
+                    <div class="result-card features-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-gem"></i> Önemli Özellikler</h3>
+                        </div>
+                        <div class="card-content">
+                            <div id="featuresList"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Günlük Tavsiyeler -->
+                    <div class="result-card advice-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-lightbulb"></i> <span id="adviceTitle">Tavsiyeler</span></h3>
+                        </div>
+                        <div class="card-content">
+                            <div id="adviceList"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Uyumluluk Sonuçları (sadece uyumluluk analizinde) -->
+                    <div class="result-card compatibility-card" id="compatibilityCard" style="display: none;">
+                        <div class="card-header">
+                            <h3><i class="fas fa-heart"></i> Uyumluluk Sonucu</h3>
+                        </div>
+                        <div class="card-content">
+                            <div id="compatibilityResult"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Yükselen Sonuçları (sadece yükselen hesaplamada) -->
+                    <div class="result-card rising-card" id="risingCard" style="display: none;">
+                        <div class="card-header">
+                            <h3><i class="fas fa-arrow-up"></i> Yükselen Burcunuz</h3>
+                        </div>
+                        <div class="card-content">
+                            <div id="risingResult"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Yeni Analiz -->
+                    <div class="result-card action-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-refresh"></i> Yeni Analiz</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="action-buttons">
+                                <button id="newAnalysisBtn" class="new-analysis-btn">
+                                    <i class="fas fa-plus"></i>
+                                    Yeni Analiz Yap
+                                </button>
+                                <button id="shareResultBtn" class="share-btn">
+                                    <i class="fas fa-share"></i>
+                                    Sonucu Paylaş
+                                </button>
+                            </div>
+                            <p class="action-info">Farklı bir analiz türü denemek ister misiniz?</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Burç Özellikleri Bölümü -->
+            <section class="zodiac-info-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-book-open"></i> Burç Rehberi</h2>
+                    <p>Tüm burçlar hakkında detaylı bilgiler</p>
+                </div>
+                
+                <div class="info-tabs">
+                    <button class="tab-btn active" data-tab="characteristics">Özellikler</button>
+                    <button class="tab-btn" data-tab="elements">Elementler</button>
+                    <button class="tab-btn" data-tab="planets">Gezegen Etkileri</button>
+                    <button class="tab-btn" data-tab="stones">Şanslı Taşlar</button>
+                </div>
+                
+                <div class="tab-content">
+                    <div class="tab-pane active" id="characteristics">
+                        <div class="characteristics-grid">
+                            <!-- Burç özellikleri dinamik olarak yüklenecek -->
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane" id="elements">
+                        <div class="elements-grid">
+                            <div class="element-card">
+                                <h3><i class="fas fa-fire"></i> Ateş</h3>
+                                <p>Koç, Aslan, Yay</p>
+                                <span>Enerjik, tutkulu, lider</span>
+                            </div>
+                            <div class="element-card">
+                                <h3><i class="fas fa-mountain"></i> Toprak</h3>
+                                <p>Boğa, Başak, Oğlak</p>
+                                <span>Pratik, kararlı, güvenilir</span>
+                            </div>
+                            <div class="element-card">
+                                <h3><i class="fas fa-wind"></i> Hava</h3>
+                                <p>İkizler, Terazi, Kova</p>
+                                <span>Zeki, sosyal, iletişimci</span>
+                            </div>
+                            <div class="element-card">
+                                <h3><i class="fas fa-tint"></i> Su</h3>
+                                <p>Yengeç, Akrep, Balık</p>
+                                <span>Duygusal, sezgisel, empatik</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane" id="planets">
+                        <div class="planets-info">
+                            <p>Her burç farklı gezegenlerin etkisi altındadır. Bu etkiler kişilik özelliklerini şekillendirir.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane" id="stones">
+                        <div class="stones-info">
+                            <p>Her burcun kendine özgü şanslı taşları vardır. Bu taşlar pozitif enerji getirir.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 HoroscopeAI. Yıldızların gizli mesajlarını keşfedin.</p>
+            <div class="footer-links">
+                <a href="privacy.html">Gizlilik</a>
+                <a href="terms.html">Kullanım Koşulları</a>
+                <a href="about.html">Hakkında</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
